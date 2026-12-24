@@ -1,33 +1,19 @@
 # FAQ
 
-### Where is my CV stored?
+**Is my CV sent anywhere?**
+No. It is kept in the storage of your browser and leaves it only when you export it.
 
-Only in your browser, in `localStorage` under `cvforge:resume` and `cvforge:settings`. Clearing site data removes it. Use JSON export to keep a copy or move it to another computer.
+**How do I save a PDF?**
+Export opens the browser's print window; choose saving as PDF there. The text in the file can be selected and the links work.
 
-### The printed page has extra white borders. What do I change?
+**Will a recruiting system read my CV?**
+No tool can promise that, because nobody knows how a given employer's system is set up. The check tells you which known problems the file has and why they matter.
 
-The sheet carries its own margins, so set the print dialog to **no margins** (README).
+**Can I check a CV made elsewhere?**
+Yes. Drop a PDF or DOCX file on the [CV checker](https://cvforge.dawidolko.pl/cv-checker/).
 
-### How many templates are there?
+**How do I move a CV to another computer?**
+Export it as JSON and import that file there.
 
-Six (Classic, Sidebar, Minimal, Timeline, Compact, Modern) in `src/components/templates/`. The GitHub repository description still says three; the code and README say six.
-
-### PDF import does nothing in development. Why?
-
-pdf.js is served from `public/vendor/pdfjs/`, which is git-ignored. The `predev` and `prebuild` hooks copy the files from `node_modules/pdfjs-dist`, so run `npm install` first and start with `npm run dev`, not `npx next dev`.
-
-### Does PDF import read the whole CV?
-
-It fills in the contact details automatically. The rest of the text is shown beside the form for you to move across by hand.
-
-### Is the job advert I paste sent anywhere?
-
-No. The ATS check and keyword match run in the browser (`src/components/atsCheck.ts`).
-
-### `npm run lint` fails.
-
-The script calls `next lint`, which Next.js 16 no longer provides, and there is no ESLint config in the repo. CI runs typecheck and build only (`npm run verify`).
-
-### `npm run start` does not serve the site.
-
-The project is a static export. Use `npm run build` and then `npm run serve`.
+**Does an imported PDF look the same?**
+The text is read and put into sections; the look comes from the template you choose. Check the result, because layouts differ.

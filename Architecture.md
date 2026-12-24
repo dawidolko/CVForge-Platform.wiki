@@ -1,52 +1,18 @@
 # Architecture
 
-CVForge is a client-only app. Next.js prerenders `/` and `/pl/` to static files; all state lives in the browser.
-
-## Folder structure
-
 ```text
-CVForge-Platform/
-├── .github/workflows/deploy.yml
-├── docs/                          # README images and screenshots
-├── scripts/copy-pdfjs.mjs         # copies pdf.js build files into public/vendor/pdfjs
-├── public/                        # CNAME, icons, sw.js, pwa.js, a11y panel, sitemap
-└── src/
-    ├── app/
-    │   ├── (en)/  (pl)/pl/        # English and Polish routes
-    │   ├── csp.ts                 # Content Security Policy (meta tag)
-    │   └── globals.css            # tokens, the A4 sheet, print rules
-    └── components/
-        ├── Builder.tsx            # single owner of CV state: tabs, autosave, print, import/export
-        ├── ResumeForm.tsx         # stateless form (data + updater)
-        ├── FormFields.tsx         # labelled field primitives
-        ├── ResumePreview.tsx      # the A4 sheet, scaling, zoom, page-break markers
-        ├── TemplateGallery.tsx    # thumbnails rendered from the live templates
-        ├── templates/             # the six layouts + shared types
-        ├── AtsPanel.tsx           # ATS tab UI
-        ├── atsCheck.ts            # eleven rules and keyword extraction (pure functions)
-        ├── importPdf.ts           # pdf.js text extraction, contact field detection
-        ├── previewWindow.ts       # opens the sheet alone in a new tab
-        ├── storage.ts             # localStorage guard, JSON import/export with validation
-        ├── resume.ts              # types, demo CV, date formatting
-        └── content.ts             # all strings, EN and PL
+src/
+  lib/          model, edits, templates, pagination, history, imports, exports
+  lib/check/    rules, words, advert match
+  components/   cv/ (the sheet), editor/, ui/ (controls), pages
+  content/      texts in both languages, example CVs, guides
+  app/          two root layouts (en, pl), pages, sitemap
+scripts/        fonts, portraits, pictures
+tests/          unit tests, export check, browser walk-through
 ```
 
-## Data flow
-
-```mermaid
-flowchart LR
-  F[ResumeForm] -->|updater| B[Builder state]
-  P[PDF file] -->|importPdf + pdf.js| B
-  J[JSON file] -->|storage.import| B
-  B -->|autosave| L[(localStorage cvforge:resume / cvforge:settings)]
-  B --> V[ResumePreview + template]
-  B --> A[atsCheck rules]
-  V -->|window.print| PR[A4 print / PDF]
-  V -->|previewWindow| W[Standalone tab / HTML download]
-```
-
-## Why preview matches print
-
-The `.sheet` element keeps its 210 mm width and is only scaled with `transform: scale()` on screen. When printing, `@page { size: A4; margin: 0 }` applies, the UI is hidden and the transform is reset. See the [README section](https://github.com/dawidolko/CVForge-Platform/blob/main/README.md#-why-the-preview-matches-the-print).
-
-pdf.js is loaded from `/vendor/pdfjs/` with a dynamic `import()` only when the user imports a PDF, because it needs its worker as a separate URL.
+- **One sheet.** `components/cv/Sheet.tsx` draws every template. The pages use it with plain text and the editor with editable text, so content pages never load editor code.
+- **One place for edits.** `lib/ops.ts` holds every edit as a pure function on a path. The canvas, the forms and the check all use it.
+- **Pages.** `Paper.tsx` measures the blocks and `lib/paginate.ts` decides which move to the next page, on screen and in print alike.
+- **The check.** Rules live in `lib/check/rules.ts`, their words in `texts.ts`, and each has a test. The result is a count of rules met per area, never one score.
+- **Fonts.** Each font is one file with Latin and Polish letters, because split files would break words inside the PDF.

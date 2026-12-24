@@ -1,38 +1,35 @@
 # CVForge
 
-CVForge turns a form into a finished CV. You fill in your details, pick a template and print an A4 sheet that looks exactly like the on-screen preview. A separate tab reviews the CV the way an applicant tracking system (ATS) would and explains each finding.
-
-There is no backend, no account and no upload. The site is a static Next.js export on GitHub Pages; the CV is saved in your browser's `localStorage` and leaves the device only when you export it.
+A CV editor that works on the sheet itself. Click a line to rewrite it, drag any part, add a photo, check it and print it. There is no separate form and preview: the text you click is the text on the paper.
 
 **Live site:** https://cvforge.dawidolko.pl
 
+There is no backend, no account and no upload. Your CV stays in your browser until you export it.
+
+![The CVForge editor: outline, sheet and templates](https://raw.githubusercontent.com/dawidolko/CVForge-Platform/main/docs/screenshots/editor.webp)
+
 ## Features
 
-- One `.sheet` element (210 mm x 297 mm) is scaled on screen and printed at true size, so the preview is the print.
-- Six templates on one data model: Classic, Sidebar, Minimal, Timeline, Compact and Modern. Switching layouts never drops a field.
-- ATS check with eleven rules (contact block, job title, summary length, dates, bullets, numbers, action verbs, skill count, layout, length, risky characters) plus a keyword match against a pasted job advert.
-- PDF import: text is extracted in the browser with pdf.js and contact fields are filled in automatically.
-- Open the finished CV alone in a new tab, print it or save it as one self-contained HTML file.
-- Autosave to `localStorage`, JSON export and import to move a CV between computers.
-- A +/-10% type-size slider, six accent colours, light and dark themes.
-- English at `/`, Polish at `/pl/`; installable as a PWA; accessibility panel on every page.
+- 25 templates in seven groups on one document model, so changing a template never loses a field
+- Editing in place, dragging of sections, entries and points, the same with Alt and the arrow keys
+- Photo cropping, 12 open fonts with Polish letters, A4 or US Letter, fit on one page
+- 21 kinds of sections, from certificates to a QR code and a signature
+- A check with 86 written-down rules in Polish and English, each with a reason and a place on the sheet
+- Matching to a job advert, with the place that proves each requirement
+- Import from PDF, DOCX, LinkedIn's data export and JSON Resume; export to PDF, DOCX, TXT, PNG and JSON
+- Several CVs, named versions, undo for everything, a cover letter in the same design
+- 24 example CVs and ten guides
 
 ## Tech stack
 
-| Package | Version (package.json) |
-| --- | --- |
-| Next.js | 16.4.2 (App Router, `output: 'export'`) |
-| React / React DOM | 19.2.8 |
-| TypeScript | ^5.7.2 |
-| Tailwind CSS | ^4.3.3 (via `@tailwindcss/postcss`) |
-| pdfjs-dist | 6.5.438 (PDF import, loaded on demand) |
+Next.js 16 (static export), React 19, TypeScript 5, Tailwind CSS 4, pdf.js, fflate and uqr.
 
 ## Pages
 
 - [[Getting Started|Getting-Started]]
-- [[Architecture]]
-- [[Deployment]]
-- [[FAQ]]
-- [[Support]]
+- [[Architecture|Architecture]]
+- [[Deployment|Deployment]]
+- [[FAQ|FAQ]]
+- [[Support|Support]]
 
-License: MIT, see [LICENSE](https://github.com/dawidolko/CVForge-Platform/blob/main/LICENSE).
+Licence: [MIT](https://github.com/dawidolko/CVForge-Platform/blob/main/LICENSE)

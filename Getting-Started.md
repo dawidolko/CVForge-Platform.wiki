@@ -1,33 +1,24 @@
 # Getting Started
 
-## Prerequisites
-
-- Node.js 20 or newer (README; the deploy workflow uses Node 20)
-- npm
-
-## Clone and install
+You need Node 22.15 or newer.
 
 ```bash
 git clone https://github.com/dawidolko/CVForge-Platform.git
 cd CVForge-Platform
-npm install
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
 ## Commands
 
-From [package.json](https://github.com/dawidolko/CVForge-Platform/blob/main/package.json):
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Static export into `out/` |
+| `npm run serve` | Serves the export |
+| `npm run lint`, `npm run typecheck`, `npm test` | Single checks |
+| `npm run test:export` | Checks the SEO and links of the export |
+| `npm run verify` | All of them, as in CI |
+| `npm run images` | Redraws the pictures of templates from a build |
 
-```bash
-npm run dev        # runs predev (copies pdf.js into public/vendor/pdfjs), then next dev on http://localhost:3000
-npm run build      # runs prebuild (same copy), then next build into out/
-npm run serve      # npx --yes serve out
-npm run start      # next start
-npm run typecheck  # tsc --noEmit
-npm run verify     # typecheck + build, the pair CI runs
-```
-
-There is no test suite. A `lint` script (`next lint`) exists, see the [[FAQ]].
-
-## Configuration
-
-The app reads no environment variables.
+The README says which programs `npm run images` and the browser walk-through need.
