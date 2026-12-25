@@ -22,3 +22,5 @@ npm run dev        # http://localhost:3000
 | `npm run images` | Redraws the pictures of templates from a build |
 
 The README says which programs `npm run images` and the browser walk-through need.
+
+![The home page with a working sample sheet](https://raw.githubusercontent.com/dawidolko/CVForge-Platform/main/docs/screenshots/home.webp)

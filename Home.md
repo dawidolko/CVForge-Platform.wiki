@@ -1,5 +1,7 @@
 # CVForge
 
+![CVForge: a picture of the project above a band with its logo, its name and cvforge.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/CVForge-Platform/images/banner.jpg)
+
 A CV editor that works on the sheet itself. Click a line to rewrite it, drag any part, add a photo, check it and print it. There is no separate form and preview: the text you click is the text on the paper.
 
 **Live site:** https://cvforge.dawidolko.pl
@@ -19,6 +21,12 @@ There is no backend, no account and no upload. Your CV stays in your browser unt
 - Import from PDF, DOCX, LinkedIn's data export and JSON Resume; export to PDF, DOCX, TXT, PNG and JSON
 - Several CVs, named versions, undo for everything, a cover letter in the same design
 - 24 example CVs and ten guides
+
+![Findings of the check beside the marked sheet](https://raw.githubusercontent.com/dawidolko/CVForge-Platform/main/docs/screenshots/check.webp)
+
+![Cropping a photo in the editor](https://raw.githubusercontent.com/dawidolko/CVForge-Platform/main/docs/screenshots/photo.webp)
+
+![The gallery of CV templates by group](https://raw.githubusercontent.com/dawidolko/CVForge-Platform/main/docs/screenshots/templates.webp)
 
 ## Tech stack
 
